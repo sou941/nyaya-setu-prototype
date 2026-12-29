@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYAYA-SETU | National Legal-Aid Continuity Prototype</title>
+<style>
+:root{--navy:#18324a;--teal:#286b68;--gold:#b69a5a;--ink:#26323d;--muted:#65717b;--line:#d9e1e4;--paper:#fbfaf7;--pale:#edf3f3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f2f4f3;color:var(--ink);font:15px/1.5 Aptos,"Segoe UI",Arial,sans-serif}
+header{background:var(--navy);color:white;padding:18px max(22px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-weight:800;letter-spacing:.09em;font-size:18px}.subbrand{font-size:12px;color:#dce6eb}
+.demo{font-size:11px;border:1px solid #9eb8c4;padding:5px 9px;border-radius:3px;white-space:nowrap}
+main{max-width:1120px;margin:28px auto;padding:0 20px}
+.intro{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:20px}
+h1{font-size:29px;line-height:1.12;color:var(--navy);margin:0 0 8px}.intro p{margin:0;color:var(--muted);max-width:700px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.step{padding:10px 12px;border:1px solid var(--line);background:white;color:var(--muted);font-size:12px}
+.step.active{border-color:var(--teal);color:var(--navy);background:#edf5f3;font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px}
+.panel{background:white;border:1px solid var(--line);padding:22px;box-shadow:0 2px 8px #17324a0a}
+h2{font-size:18px;color:var(--navy);margin:0 0 6px}h3{font-size:14px;color:var(--teal);margin:20px 0 8px}
+.small{font-size:12px;color:var(--muted)}label{display:block;font-weight:650;font-size:13px;margin:15px 0 6px}
+select,textarea,input{width:100%;border:1px solid #cbd5d9;border-radius:3px;padding:11px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+button{border:0;background:var(--teal);color:white;padding:11px 16px;font-weight:700;font:inherit;cursor:pointer;border-radius:3px}
+button.secondary{background:white;color:var(--navy);border:1px solid #aebdc3}
+button:focus,select:focus,textarea:focus{outline:3px solid #b7d5d0;outline-offset:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.note{background:#f6f5ef;border-left:3px solid var(--gold);padding:11px 13px;font-size:12px;margin-top:15px}
+.side-list{padding:0;margin:14px 0 0;list-style:none}.side-list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.side-list b{display:block;color:var(--navy)}
+.tag{display:inline-block;background:#eaf2f1;color:var(--teal);font-size:11px;padding:3px 7px;margin:3px 4px 3px 0}
+.hidden{display:none!important}.result{border:1px solid var(--line);padding:14px;margin-top:14px;background:#fcfdfc}
+.route-title{font-weight:750;color:var(--navy);font-size:16px}.status{font-size:12px;color:var(--green,#2f6b52);font-weight:700}
+.summary{white-space:pre-wrap;background:#f7f8f7;padding:13px;border:1px solid var(--line);font-size:13px}
+footer{max-width:1120px;margin:22px auto 35px;padding:0 20px;color:var(--muted);font-size:11px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.intro{display:block}.steps{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">NYAYA-SETU</div><div class="subbrand">A National Legal-Aid Continuity Network</div></div>
+  <div class="demo">INTERACTIVE CONCEPT DEMONSTRATOR · NOT A LIVE LEGAL SERVICE</div>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Find the next right step.</h1><p>A guided first-contact experience that helps a person organise a legal-help request, identify a possible service route and carry a citizen-reviewed summary to a human professional.</p></div>
+  </div>
+  <div class="steps" aria-label="Prototype workflow">
+    <div class="step active" id="s1">01 · Describe</div><div class="step" id="s2">02 · Review</div><div class="step" id="s3">03 · Navigate</div><div class="step" id="s4">04 · Carry & follow up</div>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <div id="screen1">
+        <h2>Tell us what happened</h2><div class="small">This demonstration uses a fictional scenario. Do not enter real names, addresses, case numbers or sensitive personal information.</div>
+        <label for="lang">Preferred language</label>
+        <select id="lang"><option>English</option><option>ಕನ್ನಡ (Kannada)</option><option>हिन्दी (Hindi)</option><option>தமிழ் (Tamil)</option><option>తెలుగు (Telugu)</option><option>മലയാളം (Malayalam)</option><option>मराठी (Marathi)</option><option>বাংলা (Bengali)</option></select>
+        <label for="issue">What kind of help may be needed?</label>
+        <select id="issue"><option value="wages">Unpaid wages / employment-related concern</option><option value="consumer">Consumer complaint</option><option value="tenancy">Housing / tenancy concern</option><option value="family">Family-related concern</option><option value="general">I am not sure</option></select>
+        <label for="story">Describe the situation in your own words</label>
+        <textarea id="story" placeholder="Example: I worked for a contractor for two months, but part of my wages has not been paid. I need to know where I can seek help."></textarea>
+        <div class="actions"><button id="makeSummary">Continue to review</button><button class="secondary" id="sample">Load sample scenario</button></div>
+        <div class="note"><b>Prototype boundary:</b> the current demonstrator does not connect to government systems, verify legal eligibility or provide legal advice. It illustrates the proposed interaction and routing logic only.</div>
+      </div>
+      <div id="screen2" class="hidden">
+        <h2>Review your intake summary</h2><p class="small">Check the facts. Edit the summary before moving forward.</p>
+        <label for="summary">Citizen-reviewed summary</label><textarea id="summary"></textarea>
+        <label for="urgency">Is there an immediate safety concern or an urgent deadline?</label>
+        <select id="urgency"><option value="no">No / not known</option><option value="yes">Yes — I need a human to review this urgently</option></select>
+        <div class="actions"><button id="toRoute">Confirm and find a route</button><button class="secondary" id="back1">Back</button></div>
+      </div>
+      <div id="screen3" class="hidden">
+        <h2>Possible service pathway</h2><p class="small">A suggested starting point, not a determination of jurisdiction or legal entitlement.</p>
+        <div id="routeResult" class="result"></div>
+        <div class="note">Before any real referral, the directory must be verified with the relevant institution. A qualified person must review uncertain, urgent or high-impact matters.</div>
+        <div class="actions"><button id="createPass">Prepare my NYAYAPASS</button><button class="secondary" id="back2">Edit summary</button></div>
+      </div>
+      <div id="screen4" class="hidden">
+        <h2>Your NYAYAPASS</h2><p class="small">A portable intake note controlled by the citizen. This demo creates a local text file; it does not transmit information.</p>
+        <div id="passContent" class="summary"></div>
+        <div class="actions"><button id="downloadPass">Download intake summary</button><button class="secondary" id="showLoop">View NYAYALOOP status</button></div>
+        <div id="loopResult" class="result hidden"></div>
+        <div class="actions"><button class="secondary" id="restart">Start a new demonstration</button></div>
+      </div>
+    </section>
+    <aside class="panel">
+      <h2>How the concept works</h2>
+      <ul class="side-list">
+        <li><b>NYAYAMAP</b>Matches issue and location to a verified directory of existing legal-aid services. Human confirmation remains necessary.</li>
+        <li><b>NYAYAPASS</b>Creates a citizen-reviewed summary that can be carried to a service provider. The citizen chooses whether to share it.</li>
+        <li><b>NYAYALOOP</b>Separates confirmed receipt, user-reported contact, redirection and unknown status instead of treating silence as success.</li>
+      </ul>
+      <hr>
+      <h3>Always-on safeguards</h3>
+      <span class="tag">Data minimisation</span><span class="tag">Source traceability</span><span class="tag">Human oversight</span><span class="tag">User control</span><span class="tag">Accessibility</span>
+      <div class="note"><b>Important:</b> this is a front-end proof of concept with illustrative routing. No actual legal database, live directory, AI model or institutional integration is connected.</div>
+    </aside>
+  </div>
+</main>
+<footer>NYAYA-SETU · LEXATRON INDIA 2027 · Demonstration build 0.1 · Fictional data only. Not legal advice, not an official government service and not a live referral channel.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let currentSummary="", currentIssue="wages", currentRoute=null;
+function show(n){
+  for(let i=1;i<=4;i++){ $("screen"+i).classList.toggle("hidden",i!==n); $("s"+i).classList.toggle("active",i===n); }
+}
+$("sample").onclick=()=>{$("issue").value="wages";$("story").value="I worked for a contractor for two months. Part of my wages has not been paid. I would like to understand where I can seek legal assistance.";};
+$("makeSummary").onclick=()=>{
+ const story=$("story").value.trim(); if(!story){alert("Please describe the situation or load the sample scenario.");return;}
+ currentIssue=$("issue").value;
+ currentSummary="Preferred language: "+$("lang").value+"\nIssue selected: "+$("issue").selectedOptions[0].text+"\nCitizen's account: "+story+"\n\nThis summary is based only on information entered by the user. It has not been legally verified.";
+ $("summary").value=currentSummary;show(2);
+};
+$("back1").onclick=()=>show(1);
+$("toRoute").onclick=()=>{
+ currentSummary=$("summary").value.trim();
+ if(!currentSummary){alert("Please review the summary before continuing.");return;}
+ const urgent=$("urgency").value==="yes";
+ const routes={
+ wages:["District Legal Services Authority (DLSA) / Taluk Legal Services Committee (TLSC)","Ask the relevant legal-services institution about available legal assistance and the appropriate labour-related authority for the facts and location."],
+ consumer:["District Legal Services Authority (DLSA) or the appropriate Consumer Commission help channel","A human reviewer should verify the appropriate consumer grievance forum and current filing route for the place and value involved."],
+ tenancy:["District Legal Services Authority (DLSA) / Taluk Legal Services Committee (TLSC)","Seek human legal assessment. The appropriate civil or rent-law forum depends on the state, facts and applicable local law."],
+ family:["District Legal Services Authority (DLSA) / Taluk Legal Services Committee (TLSC)","Request confidential human legal-aid assessment. If safety is at risk, use an appropriate emergency or protection service."],
+ general:["Nearest District Legal Services Authority (DLSA) or Taluk Legal Services Committee (TLSC)","Explain the facts to a legal-aid professional who can identify the correct service and whether any legal-aid criteria apply."]
+ };
+ const r=routes[currentIssue];currentRoute=r;
+ $("routeResult").innerHTML="<div class='route-title'>"+r[0]+"</div><p>"+r[1]+"</p><span class='tag'>Illustrative route only</span><span class='tag'>Human verification required</span>"+(urgent?"<p class='status'>Urgency selected: human review should be sought promptly. This demo cannot contact emergency services or a lawyer.</p>":"");
+ show(3);
+};
+$("back2").onclick=()=>show(2);
+$("createPass").onclick=()=>{
+ const pass="NYAYA-SETU — NYAYAPASS (DEMONSTRATION)\n\n"+currentSummary+"\n\nPossible starting point: "+currentRoute[0]+"\nGuidance: "+currentRoute[1]+"\n\nStatus: No referral has been sent. No institution has confirmed receipt.\n\nPlease show this note to an authorised legal-aid professional. This is not legal advice.";
+ $("passContent").textContent=pass;show(4);
+};
+$("downloadPass").onclick=()=>{
+ const blob=new Blob([$("passContent").textContent],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="NYAYA_SETU_NYAYAPASS_demo.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("showLoop").onclick=()=>{
+ $("loopResult").classList.remove("hidden");
+ $("loopResult").innerHTML="<b>NYAYALOOP — referral integrity</b><p><span class='status'>Current state: NOT SENT</span></p><p>No external referral has been made in this demonstration. In a real deployment, the status would change only after verified receipt, an authorised redirection or a user-reported contact. No response would remain “unknown”, not “successful”.</p>";
+};
+$("restart").onclick=()=>{ $("story").value="";$("summary").value="";$("loopResult").classList.add("hidden");show(1);};
+</script>
+</body>
+</html>
